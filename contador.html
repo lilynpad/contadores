@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body {
+    font-family: sans-serif;
+    background: transparent;
+    color: inherit;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .contador {
+    padding: 25px;
+    border-radius: 15px;
+  }
+
+  .titulo {
+    font-size: 12px;
+    opacity: 0.6;
+    letter-spacing: 2px;
+  }
+
+  .tempo {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 15px 0;
+  }
+
+  .subtitulo {
+    font-size: 14px;
+    opacity: 0.65;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="contador">
+  <div class="titulo">CONTAGEM REGRESSIVA</div>
+
+  <div class="tempo" id="tempo"></div>
+
+  <div class="subtitulo" id="subtitulo"></div>
+</div>
+
+<script>
+  // Altere a data aqui:
+  const dataFinal = new Date("2027-04-12T00:00:00");
+
+  function atualizar() {
+    const agora = new Date();
+    const diferenca = dataFinal - agora;
+
+    if (diferenca <= 0) {
+      document.getElementById("tempo").textContent =
+        "A data chegou!";
+      document.getElementById("subtitulo").textContent = "";
+      return;
+    }
+
+    const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+    const semanas = Math.floor(dias / 7);
+    const resto = dias % 7;
+
+    document.getElementById("tempo").textContent =
+      semanas + " semanas e " + resto + " dias";
+
+    document.getElementById("subtitulo").textContent =
+      "até " + dataFinal.toLocaleDateString("pt-BR");
+  }
+
+  atualizar();
+  setInterval(atualizar, 60000);
+</script>
+
+</body>
+</html>
